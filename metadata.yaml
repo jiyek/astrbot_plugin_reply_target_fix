@@ -1,0 +1,8 @@
+name: astrbot_plugin_reply_target_fix
+display_name: 回复目标与指向修正
+desc: 按语义把群聊回复的 @ / 引用指向它真正回答的那条消息，并补充群聊人称与指向规则。
+version: v3.0.0
+author: jiyek
+astrbot_version: ">=4.17.0"
+support_platforms:
+  - aiocqhttp

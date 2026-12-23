@@ -1,0 +1,88 @@
+{
+    "enabled": {
+        "description": "启用回复目标修正",
+        "type": "bool",
+        "default": true,
+        "hint": "开启后会按语义修正 AstrBot 自动添加的 @ 和引用消息目标。"
+    },
+    "target_mode": {
+        "description": "判断模式",
+        "type": "string",
+        "options": [
+            "semantic",
+            "quoted",
+            "current"
+        ],
+        "default": "semantic",
+        "hint": "semantic：按回复正文和最近群消息的重合片段判断在回哪条（本地规则、不额外调用模型）；quoted：只要带引用就引用原消息；current：不修改，保持 AstrBot 默认。"
+    },
+    "when_addressed": {
+        "description": "消息明确叫 bot 时",
+        "type": "string",
+        "options": [
+            "quote_only",
+            "keep",
+            "retarget"
+        ],
+        "default": "quote_only",
+        "hint": "quote_only：@ 仍给提问的人，但引用改到回复真正接的那条；keep：完全不改；retarget：@ 和引用都改到回复真正接的人。"
+    },
+    "resolve_recent_speakers": {
+        "description": "参考最近群聊",
+        "type": "bool",
+        "default": true,
+        "hint": "通过 OneBot get_group_msg_history 拉取最近群消息，用来找「这句话在接哪一条」。关闭后只剩当前消息、被引用消息和媒体兜底规则。"
+    },
+    "history_count": {
+        "description": "拉取历史条数",
+        "type": "int",
+        "default": 15,
+        "hint": "每次判断前拉取多少条群消息（5-50）。越大越容易找到话题来源，但请求也更重。"
+    },
+    "max_history_lines": {
+        "description": "参与匹配的行数",
+        "type": "int",
+        "default": 10,
+        "hint": "最多用多少行群消息做匹配（2-20）。当前消息和被引用的消息始终保留。"
+    },
+    "min_evidence_chars": {
+        "description": "最少重合字数",
+        "type": "int",
+        "default": 3,
+        "hint": "回复和某条消息至少要有一串连续多少字相同才算证据（2-8）。调大更保守，调小更容易改引用。"
+    },
+    "uncertain_action": {
+        "description": "纯媒体消息、又看不出对象时",
+        "type": "string",
+        "options": [
+            "drop",
+            "keep"
+        ],
+        "default": "drop",
+        "hint": "drop：去掉 @ 和引用，避免 @ 错人；keep：保留 AstrBot 默认的当前发言者。"
+    },
+    "fix_private": {
+        "description": "私聊也修正",
+        "type": "bool",
+        "default": false,
+        "hint": "私聊默认不处理；开启后私聊仍按 quoted 模式处理引用。"
+    },
+    "shadow_mode": {
+        "description": "影子模式（只记录不修改）",
+        "type": "bool",
+        "default": false,
+        "hint": "开启后只在日志里打印判断结果，不改写 @/引用，便于先观察判定是否准确。"
+    },
+    "debug_scores": {
+        "description": "打印候选打分",
+        "type": "bool",
+        "default": false,
+        "hint": "每条回复都打印当前消息和各条历史的重合字数，用来核对判断为什么改或不改。排查完建议关闭。"
+    },
+    "prompt_rules_enabled": {
+        "description": "注入人称与指向规则",
+        "type": "bool",
+        "default": true,
+        "hint": "在群聊主链系统提示词末尾追加一小段规则：先回答最后一条、区分「你/他/她」、不复读上一轮。"
+    }
+}
